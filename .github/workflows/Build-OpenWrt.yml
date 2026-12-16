@@ -260,6 +260,12 @@ jobs:
           sed -i '/CONFIG_PACKAGE_sqm-scripts-nss=y/d' .config
         fi
         make defconfig
+                for pkg in tailscale luci-app-tailscale-community kmod-inet-diag; do
+          if ! grep -Fxq "CONFIG_PACKAGE_${pkg}=y" .config; then
+            echo "ERROR: Missing package ${pkg}"
+            exit 1
+          fi
+        done
         if [ -d staging_dir ]; then
           # Refresh component stamps before aggregate stamps so restored host tools and toolchains remain valid.
           tools_stamp="$(find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -print -quit 2>/dev/null || true)"
