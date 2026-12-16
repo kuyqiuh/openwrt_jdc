@@ -132,6 +132,7 @@ clone_repository() {
 mkdir -p "$(dirname "$THIRD_PARTY_SOURCES_FILE")"
 printf 'Repository\tBranch\tCommit\n' > "$THIRD_PARTY_SOURCES_FILE"
 
+luci_system_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js"
 sed -i "s/boardinfo\.release\.target/'qualcommax\/ipq6010'/g" "$luci_system_js"
 
 # 修改默认IP & 固件名称 & 编译署名和时间
