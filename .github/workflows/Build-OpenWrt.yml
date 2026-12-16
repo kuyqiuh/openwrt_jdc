@@ -341,7 +341,7 @@ jobs:
           exit 1
         fi
         cp "$third_party_sources" "$ARTIFACT_PREFIX.third-party-sources.txt"
-        rm -rf packages feeds.buildinfo version.buildinfo sha256sums profiles.json
+        rm -rf packages
         echo "firmware_path=$PWD" >> "$GITHUB_OUTPUT"
 
     - name: Upload Firmware Artifact(上传固件产物)
