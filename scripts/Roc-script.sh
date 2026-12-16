@@ -132,6 +132,8 @@ clone_repository() {
 mkdir -p "$(dirname "$THIRD_PARTY_SOURCES_FILE")"
 printf 'Repository\tBranch\tCommit\n' > "$THIRD_PARTY_SOURCES_FILE"
 
+sed -i "s/boardinfo\.release\.target/'qualcommax\/ipq6010'/g" "$luci_system_js"
+
 # 修改默认IP & 固件名称 & 编译署名和时间
 sed -i 's/192.168.1.1/192.168.5.1/g' package/base-files/files/bin/config_generate
 sed -i "s/hostname='.*'/hostname='ER1-NSS'/g" package/base-files/files/bin/config_generate
