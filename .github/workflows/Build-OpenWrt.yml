@@ -260,7 +260,7 @@ jobs:
           sed -i '/CONFIG_PACKAGE_sqm-scripts-nss=y/d' .config
         fi
         make defconfig
-                for pkg in tailscale luci-app-tailscale-community kmod-inet-diag; do
+        for pkg in tailscale luci-app-tailscale-community kmod-inet-diag; do
           if ! grep -Fxq "CONFIG_PACKAGE_${pkg}=y" .config; then
             echo "ERROR: Missing package ${pkg}"
             exit 1
