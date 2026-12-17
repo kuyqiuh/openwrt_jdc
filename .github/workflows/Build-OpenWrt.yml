@@ -266,6 +266,14 @@ jobs:
             exit 1
           fi
         done
+
+        if [ "$CONFIG_FILE" = "configs/IPQ60XX.config" ]; then
+          if ! grep -Fxq "CONFIG_NSS_FIRMWARE_VERSION_12_5=y" .config; then
+            echo "ERROR: NSS Firmware 12.5 not enabled"
+            exit 1
+          fi
+          echo "NSS Firmware 12.5 configuration verified"
+        fi
         if [ -d staging_dir ]; then
           # Refresh component stamps before aggregate stamps so restored host tools and toolchains remain valid.
           tools_stamp="$(find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -print -quit 2>/dev/null || true)"
